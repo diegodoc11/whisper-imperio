@@ -1,0 +1,16 @@
+# Atajos de voz — di la frase de la izquierda y se pega el texto de la derecha.
+# Formato:  frase dicha => texto a pegar
+# Las frases se comparan sin importar mayúsculas ni tildes.
+# Las líneas que empiezan con # son comentarios.
+# Edita este archivo con el Bloc de notas; los cambios aplican al instante
+# (no hace falta reiniciar Handy ni recompilar).
+
+claude sin permisos => claude --dangerously-skip-permissions
+
+# Variantes por si el modelo transcribe mal "Claude":
+cloud sin permisos => claude --dangerously-skip-permissions
+claud sin permisos => claude --dangerously-skip-permissions
+
+# Ejemplos — bórralos o personalízalos con tus datos:
+mi correo => tucorreo@gmail.com
+mi instagram => @tuusuario

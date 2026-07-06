@@ -1,0 +1,3 @@
+# Se generan localmente al usar los atajos de voz
+*.exe
+atajos-voz/test-output.txt
