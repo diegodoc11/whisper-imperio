@@ -11,6 +11,8 @@ Esta guía usa **Handy**, una app open source y gratuita que corre 100% en tu co
 - ✅ **Sin GPU** — funciona en cualquier laptop moderna
 
 > ⏱️ Tiempo de instalación: ~10 minutos, aunque no seas técnico.
+>
+> ✅ Guía actualizada y probada con **Handy 0.9.6** (septiembre 2026).
 
 ---
 
@@ -47,11 +49,19 @@ Abre Handy (queda junto al reloj, en la bandeja del sistema) y ajusta:
 
 La primera vez, el modelo se descarga (~1 GB). Dale unos minutos.
 
-### ⚡ ¿Tienes GPU NVIDIA y quieres máxima precisión?
+### ⚠️ Si dictas español lleno de palabras en inglés, lee esto
 
-Elige el modelo **Whisper Large v3 Turbo** y en los ajustes avanzados pon el acelerador en **GPU**.
+Parakeet V3 **no acepta que le fuerces el idioma**: lo detecta solo. Si dictas español de marketing —"el *funnel*", "los *hooks*", "*copywriting*"— a veces se descarrila y termina la frase en inglés. Es intermitente: las frases 100% en español salen perfectas.
 
-> 🎯 **Truco importante en laptops con doble tarjeta (Intel + NVIDIA):** elige explícitamente el device de la **NVIDIA**. Si Handy queda en la Intel integrada, cada dictado tarda ~4 segundos; con la NVIDIA baja a menos de 1 segundo. En nuestras pruebas este único ajuste multiplicó la velocidad ×5.
+Si te pasa seguido, cambia al modelo **Whisper Large v3 Turbo** y pon Idioma: Español. Ese sí respeta el idioma que le fijes. A cambio pide más máquina: va cómodo con tarjeta NVIDIA, y sin ella puede sentirse lento.
+
+### ⚡ ¿Tienes tarjeta NVIDIA?
+
+Elige el modelo **Whisper Large v3 Turbo** y deja el acelerador en **Automático**. Nada más.
+
+> Desde la versión 0.9.6, Handy detecta y elige tu tarjeta NVIDIA solo. (En versiones viejas había que elegirla a mano o se iba a la gráfica integrada de Intel y cada dictado tardaba ~4 segundos. Ya no.)
+>
+> 📊 Medido en una laptop con RTX 3060: **48 segundos de audio transcritos en 1,9 segundos** — 25 veces más rápido que en tiempo real.
 
 ---
 
@@ -93,7 +103,9 @@ Eso hace nuestro mini-sistema de atajos de voz. Está en la carpeta [`atajos-voz
 |---|---|
 | Aviso azul al instalar | "Más información" → "Ejecutar de todas formas" |
 | El primer dictado tarda mucho | Es la descarga y carga inicial del modelo; solo pasa la primera vez |
-| Siempre tarda 3–4 segundos | Usa Parakeet V3. Si usas Whisper con GPU, revisa que el device sea la **NVIDIA** (no la Intel) |
+| Siempre tarda 3–4 segundos | Usa Parakeet V3. Si usas Whisper, revisa que tengas Handy 0.9.6 o superior y el acelerador en **Automático** |
+| **Suena el atajo pero no escribe nada** | Es el fallo más común. Pasa cuando la computadora se suspende o el micrófono USB se desconecta con Handy abierto: Handy no lo vuelve a conectar solo. **Solución: cierra Handy por completo (clic derecho en el ícono junto al reloj → Salir) y ábrelo de nuevo.** |
+| Mezcla inglés en medio del español | Es Parakeet V3 detectando mal el idioma por los anglicismos. Cambia a Whisper Large v3 Turbo con Idioma: Español |
 | No se pega el texto en una app | Haz clic dentro del campo de texto antes de dictar |
 | Escribe en otro idioma | En ajustes, pon Idioma: Español (con modelos Whisper) |
 | El micrófono no capta | Revisa en Windows: Configuración → Privacidad → Micrófono |
